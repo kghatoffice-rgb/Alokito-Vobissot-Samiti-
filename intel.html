@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আলোকিত ভবিষ্যৎ সমিতি — Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#102a43;--t:#087f75;--g:#b88921;--bg:#f4f7fb;--line:#e2e8f0;--muted:#667085;--red:#b42318;--white:#fff;--shadow:0 14px 35px rgba(16,42,67,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#182230;font-family:"Noto Sans Bengali",sans-serif}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--n)}.logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--n),var(--t));color:#fff;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}.links{display:flex;gap:4px;align-items:center}.links a{padding:8px 10px;border-radius:9px;font-size:13px}.links a:hover{background:#eaf6f3;color:var(--t)}.menu{display:none;border:0;background:#eef2f6;border-radius:9px;padding:8px;font-size:20px}
+.hero{padding:68px 0;background:linear-gradient(135deg,#eaf5f4,#fff 58%,#f4f7fb)}.heroGrid{display:grid;grid-template-columns:1.18fr .82fr;gap:30px;align-items:center}.badge{display:inline-block;background:#e1f3ef;color:var(--t);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800}h1{font-family:"Noto Serif Bengali",serif;color:var(--n);font-size:clamp(34px,5vw,54px);line-height:1.25;margin:16px 0}.lead{color:var(--muted);font-size:16px;line-height:1.9}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:800;cursor:pointer}.primary{background:var(--t);color:#fff}.secondary{background:#fff;color:var(--n);border:1px solid var(--line)}.gold{background:var(--g);color:#fff}.danger{background:#fff0ee;color:var(--red)}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.mini{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.mini:last-child{border:0}.muted{color:var(--muted)}section{padding:58px 0}.head{text-align:center;max-width:760px;margin:0 auto 28px}.head h2{font-family:"Noto Serif Bengali",serif;color:var(--n);font-size:29px;margin:0 0 6px}.head p{color:var(--muted);margin:0;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{display:block;color:var(--n);font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.icon{width:43px;height:43px;border-radius:11px;background:#e8f5f2;display:grid;place-items:center;font-size:20px}.card h3{color:var(--n);margin:8px 0}.dashboard{background:var(--n);color:#fff;border-radius:21px;padding:24px}.dashgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dash{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}.dash b{display:block;font-size:22px;margin-top:3px}
+.tableWrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{padding:11px;border-bottom:1px solid var(--line);text-align:left}.table th{background:#f8fafc;color:var(--n)}.tag{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e6f6f2;color:#087363}.tag.red{background:#fff0ee;color:#a52d22}
+footer{background:#0d2236;color:#dce7ee;padding:40px 0 18px}.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:22px}.ft{font-weight:800;color:#fff;margin-bottom:7px}.copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:14px;color:#9fb0be;font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(7,22,37,.68);display:none;align-items:center;justify-content:center;padding:15px;z-index:100}.modal.show{display:flex}.box{width:min(720px,100%);max-height:91vh;overflow:auto;background:#fff;border-radius:20px;padding:23px}.close{float:right;border:0;background:#edf1f5;border-radius:8px;padding:6px 9px;cursor:pointer}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.full{grid-column:1/-1}.alert{border-radius:11px;padding:10px 12px;font-size:12px;margin-top:12px;background:#fff8e7;color:#765500}.adminPanel{display:none}.adminPanel.show{display:block}.adminBar{background:var(--n);color:#fff;padding:14px 0}.adminBar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.adminGrid{display:grid;grid-template-columns:240px 1fr;gap:18px;margin:25px 0}.side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content}.side button{width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:9px;font:inherit;cursor:pointer}.side button:hover,.side button.active{background:#e9f5f2;color:var(--t);font-weight:800}.panelPage{display:none}.panelPage.active{display:block}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:21px;color:var(--n)}.search{display:flex;gap:8px;margin-bottom:12px}.search input{flex:1;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.toast{position:fixed;right:15px;bottom:15px;background:var(--n);color:#fff;padding:11px 15px;border-radius:10px;display:none;z-index:200}
+
+.publisher-section{padding:48px 0 30px;background:linear-gradient(180deg,#f4f7fb,#edf4f5)}
+.publisher-card{background:#fff;border:1px solid #dce6eb;border-radius:24px;box-shadow:0 18px 45px rgba(16,42,67,.10);overflow:hidden;position:relative}
+.publisher-card:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--n),var(--t),var(--g))}
+.publisher-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px 25px 17px}
+.publisher-brand{display:flex;align-items:center;gap:13px}.publisher-logo{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--n),var(--t));color:#fff;font-size:24px;box-shadow:0 8px 20px rgba(8,127,117,.18)}
+.publisher-title{font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:20px;color:var(--n)}.publisher-subtitle{font-size:11px;color:var(--t);font-weight:700;margin-top:2px}
+.support-badge{font-size:10px;font-weight:800;letter-spacing:.6px;background:#fff7dc;color:#7a5a00;border:1px solid #ead59b;border-radius:99px;padding:7px 10px;white-space:nowrap}
+.publisher-divider{height:1px;background:var(--line);margin:0 25px}.publisher-content{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;padding:24px 25px}.support-message h3{margin:0 0 8px;color:var(--n);font-family:"Noto Serif Bengali",serif;font-size:22px}.support-message p{color:var(--muted);line-height:1.85;font-size:13px;margin:6px 0}.support-strong{font-weight:800;color:var(--t)!important}
+.publisher-info{display:grid;grid-template-columns:1fr 1fr;gap:13px}.info-item{display:flex;gap:10px;padding:11px;border:1px solid #e7edf1;border-radius:12px;background:#fafcfd}.info-item>span{font-size:18px}.info-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:2px}.info-item b{display:block;color:var(--n);font-size:12px;line-height:1.5}.publisher-actions{display:flex;gap:9px;flex-wrap:wrap;padding:0 25px 24px}.publisher-actions a{text-decoration:none}.btn.whatsapp{background:#e8f8ef;color:#087443;border:1px solid #c7ead7}.btn.imo{background:#eef3ff;color:#2857a7;border:1px solid #d4def7}
+
+@media(max-width:920px){.links{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:8px;flex-direction:column}.links.open{display:flex}.links a{width:100%;text-align:center}.menu{display:block}.heroGrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.adminGrid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.publisher-top{align-items:flex-start;flex-direction:column}.publisher-content{grid-template-columns:1fr}.publisher-info{grid-template-columns:1fr}.publisher-actions .btn{width:100%;text-align:center}section{padding:45px 0}.hero{padding:48px 0}.grid3,.grid4,.stats,.dashgrid,.form,.foot,.kpis{grid-template-columns:1fr}h1{font-size:35px}.actions .btn{width:100%}.adminBar .wrap{align-items:flex-start;flex-direction:column}.side{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+<a class="brand" href="#home"><div class="logo">🤝</div><div>আলোকিত ভবিষ্যৎ সমিতি<small>সঞ্চয় • স্বচ্ছতা • ঐক্য • সহযোগিতা</small></div></a>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+<nav class="links" id="links"><a href="#home">হোম</a><a href="#features">সুবিধা</a><a href="#member">Member</a><a href="#payment">Payment</a><a href="#receipt">রশিদ</a><a href="#rules">নিয়ম</a><a class="btn primary" href="#" onclick="openModal('login');return false">🔐 Login</a></nav>
+</div></header>
+
+<section class="hero" id="home"><div class="wrap heroGrid"><div>
+<span class="badge">ONE SUPER ADMIN • SECURE MEMBER PORTAL</span>
+<h1>আলোকিত ভবিষ্যৎ সমিতির সম্পূর্ণ ডিজিটাল ব্যবস্থাপনা</h1>
+<p class="lead">৫ নং ওয়ার্ড, খুরুশকুল সদর কক্সবাজার। সদস্য, মাসিক ৳২,০০০ কিস্তি, বকেয়া, জমা, রশিদ, রিপোর্ট, মিটিং ও নিয়ম-কানুন—সবকিছু এক জায়গায় পরিচালনার জন্য আধুনিক সিস্টেম।</p>
+<div class="actions"><button class="btn primary" onclick="openModal('login')">🔐 Admin / Member Login</button><button class="btn secondary" onclick="openModal('payment')">💳 Payment Entry</button></div>
+<div class="stats"><div class="stat"><b id="totalMembers">০</b><span>মোট সদস্য</span></div><div class="stat"><b>৳০</b><span>মোট জমা</span></div><div class="stat"><b>৳০</b><span>মোট বকেয়া</span></div><div class="stat"><b>৳২,০০০</b><span>মাসিক কিস্তি</span></div><div class="stat"><b>১</b><span>Super Admin</span></div></div>
+</div><div class="card"><h3>📌 সিস্টেমের মূল কাঠামো</h3><div class="mini"><span>সমিতির নাম</span><b>আলোকিত ভবিষ্যৎ সমিতি</b></div><div class="mini"><span>ঠিকানা</span><b>৫ নং ওয়ার্ড, খুরুশকুল সদর কক্সবাজার</b></div><div class="mini"><span>মাসিক কিস্তি</span><b>৳২,০০০</b></div><div class="mini"><span>Admin</span><b>শুধু ১ জন</b></div><div class="mini"><span>Member</span><b>Read Only</b></div></div>
+</div></section>
+
+<section id="features"><div class="wrap"><div class="head"><h2>✨ প্রধান সুবিধাসমূহ</h2><p>Admin Panel থেকে configurable তথ্য পরিবর্তন করা যাবে। Member Portal থাকবে ব্যক্তিগত ও read-only।</p></div>
+<div class="grid4"><div class="card"><div class="icon">👥</div><h3>Member Management</h3><p class="muted">Member ID, ছবি, যোগাযোগ, nominee ও account management.</p></div><div class="card"><div class="icon">💰</div><h3>কিস্তি ও বকেয়া</h3><p class="muted">মাসিক ৳২,০০০, paid/due/partial/overdue tracking.</p></div><div class="card"><div class="icon">🧾</div><h3>Digital Receipt</h3><p class="muted">Unique receipt, print, PDF, email ও WhatsApp workflow.</p></div><div class="card"><div class="icon">📊</div><h3>Reports</h3><p class="muted">Daily, monthly, yearly, member, income ও expense reports.</p></div></div></div></section>
+
+<section id="member"><div class="wrap"><div class="head"><h2>👤 Member Portal</h2><p>সদস্য শুধু নিজের তথ্য, কিস্তি, জমা, বকেয়া ও রশিদ দেখতে পারবে।</p></div>
+<div class="dashboard"><h2>আমার হিসাব</h2><div class="dashgrid"><div class="dash"><span>আমার মোট জমা</span><b>৳ ২৪,০০০</b></div><div class="dash"><span>আমার মোট বকেয়া</span><b>৳ ৪,০০০</b></div><div class="dash"><span>এই মাসের কিস্তি</span><b>৳ ২,০০০</b></div><div class="dash"><span>পরিশোধিত মাস</span><b>১২</b></div></div><p>অন্য কোনো সদস্যের ব্যক্তিগত তথ্য বা হিসাব দেখা যাবে না। Member সরাসরি financial record edit/delete করতে পারবে না।</p></div></div></section>
+
+<section id="payment"><div class="wrap"><div class="head"><h2>💳 Payment System</h2><p>Cash, Bank, bKash এবং Nagad-এর জন্য প্রস্তুত workflow।</p></div><div class="grid3"><div class="card"><div class="icon">💵</div><h3>Cash / Bank</h3><p class="muted">Admin payment record করে transaction reference ও attachment রাখতে পারবেন।</p><button class="btn secondary" onclick="openModal('payment')">Payment Form</button></div><div class="card"><div class="icon">📱</div><h3>bKash</h3><p class="muted">Official API ও secure backend সংযোগ করলে online payment verification চালু হবে।</p><button class="btn primary" onclick="showToast('bKash: Official API + secure backend প্রয়োজন')">bKash</button></div><div class="card"><div class="icon">📲</div><h3>Nagad</h3><p class="muted">Official gateway সংযোগ করলে server-side transaction verification হবে।</p><button class="btn primary" onclick="showToast('Nagad: Official API + secure backend প্রয়োজন')">Nagad</button></div></div></div></section>
+
+<section id="receipt"><div class="wrap"><div class="head"><h2>🧾 জমার রশিদ</h2><p>সফল ও যাচাইকৃত পেমেন্টের পর unique receipt তৈরি হবে।</p></div><div class="card"><div class="tableWrap"><table class="table"><tr><th>তথ্য</th><th>নমুনা</th></tr><tr><td>Receipt No</td><td>ABS-2026-000001</td></tr><tr><td>Member ID</td><td>ABS-0001</td></tr><tr><td>Amount</td><td>৳২,০০০</td></tr><tr><td>Method</td><td>bKash / Nagad / Cash / Bank</td></tr><tr><td>Status</td><td><span class="tag">SUCCESSFUL</span></td></tr></table></div><div class="actions"><button class="btn primary" onclick="printReceipt()">🖨 Print Receipt</button><button class="btn secondary" onclick="showToast('Production backend যুক্ত হলে PDF file তৈরি হবে')">📄 PDF</button><button class="btn secondary" onclick="showToast('Email provider যুক্ত হলে receipt email হবে')">📧 Email</button><button class="btn secondary" onclick="showToast('WhatsApp Business API যুক্ত হলে message যাবে')">📱 WhatsApp</button></div></div></div></section>
+
+<section id="rules"><div class="wrap"><div class="head"><h2>📜 নিয়ম-কানুন</h2><p>প্রস্তাবিত নিয়ম Admin Panel থেকে সম্পাদনা ও version history-সহ সংরক্ষণ করা যাবে।</p></div><div class="card"><div class="tableWrap"><table class="table"><tr><th>Version</th><th>অবস্থা</th><th>বিষয়</th></tr><tr><td>Version 1</td><td><span class="tag">PROPOSED</span></td><td>প্রাথমিক খসড়া</td></tr><tr><td>Version 2</td><td><span class="tag">REVISED</span></td><td>মিটিংয়ের সিদ্ধান্ত অনুযায়ী সংশোধিত</td></tr><tr><td>Version 3</td><td><span class="tag">APPROVED</span></td><td>সাধারণ সভায় অনুমোদিত</td></tr></table></div></div></div></section>
+
+<!-- LOGIN -->
+<div class="modal" id="login"><div class="box"><button class="close" onclick="closeModal('login')">✕</button><h2>🔐 নিরাপদ লগইন</h2><p class="muted">Admin বা Member account দিয়ে লগইন করুন।</p><div class="form"><div class="field full"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Email"></div><div class="field full"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div><button class="btn primary" style="width:100%;margin-top:15px" onclick="login()">Login</button><div class="alert"><b>Super Admin:</b> mdabrarulcox1990@gmail.com<br><span>এই HTML-এ password hard-code করা হয়নি। বাস্তব সিস্টেমে Supabase Authentication ব্যবহার করে password secure রাখুন।</span></div></div></div>
+
+<!-- PAYMENT -->
+<div class="modal" id="payment"><div class="box"><button class="close" onclick="closeModal('payment')">✕</button><h2>💳 Payment Entry</h2><div class="form"><div class="field"><label>Member ID</label><input placeholder="ABS-0001"></div><div class="field"><label>Member Name</label><input placeholder="সদস্যের নাম"></div><div class="field"><label>কিস্তির মাস</label><input type="month"></div><div class="field"><label>Amount</label><input type="number" value="2000"></div><div class="field"><label>Payment Method</label><select><option>Cash</option><option>Bank</option><option>bKash</option><option>Nagad</option></select></div><div class="field"><label>Transaction ID</label><input placeholder="TXN-..."></div><div class="field full"><label>Notes</label><textarea rows="3" placeholder="প্রয়োজনে নোট"></textarea></div></div><button class="btn primary" style="width:100%;margin-top:15px" onclick="showToast('Demo form: Supabase backend সংযোগের পর payment save হবে');closeModal('payment')">Save Payment</button></div></div>
+
+<!-- ADMIN AREA -->
+<div class="adminPanel" id="adminPanel">
+<div class="adminBar"><div class="wrap"><div><b>👑 Super Admin Panel</b><div style="font-size:11px;opacity:.8">আলোকিত ভবিষ্যৎ সমিতি</div></div><button class="btn secondary" onclick="logout()">Logout</button></div></div>
+<div class="wrap adminGrid">
+<aside class="side">
+<button class="active" onclick="showPanel('adash',this)">🏠 Dashboard</button>
+<button onclick="showPanel('members',this)">👥 Members</button>
+<button onclick="showPanel('installments',this)">💰 Installments</button>
+<button onclick="showPanel('payments',this)">💳 Payments</button>
+<button onclick="showPanel('receipts',this)">🧾 Receipts</button>
+<button onclick="showPanel('reports',this)">📊 Reports</button>
+<button onclick="showPanel('meetings',this)">📅 Meetings</button>
+<button onclick="showPanel('rulesAdmin',this)">📜 Rules</button>
+<button onclick="showPanel('notices',this)">📢 Notices</button>
+<button onclick="showPanel('settings',this)">⚙️ Settings</button>
+<button onclick="showPanel('audit',this)">🔐 Audit Logs</button>
+</aside>
+<main>
+<div id="adash" class="panelPage active"><h2>Admin Dashboard</h2><div class="kpis"><div class="kpi"><span class="muted">মোট সদস্য</span><b>০</b></div><div class="kpi"><span class="muted">এই মাসের জমা</span><b>৳০</b></div><div class="kpi"><span class="muted">মোট বকেয়া</span><b>৳০</b></div><div class="kpi"><span class="muted">Current Balance</span><b>৳০</b></div></div><div class="card" style="margin-top:15px"><h3>⚡ Quick Actions</h3><div class="actions"><button class="btn primary" onclick="showPanel('members',document.querySelectorAll('.side button')[1])">+ সদস্য যোগ</button><button class="btn secondary" onclick="openModal('payment')">+ Payment</button><button class="btn secondary" onclick="showPanel('reports',document.querySelectorAll('.side button')[5])">Reports</button></div></div></div>
+
+<div id="members" class="panelPage"><h2>👥 Member Management</h2><div class="card"><div class="search"><input placeholder="নাম / Member ID / Mobile দিয়ে খুঁজুন"><button class="btn primary" onclick="showToast('Member add form backend-এ সংযুক্ত করুন')">+ Add Member</button></div><div class="tableWrap"><table class="table"><tr><th>Member ID</th><th>নাম</th><th>মোবাইল</th><th>কিস্তি</th><th>স্ট্যাটাস</th><th>Action</th></tr><tr><td>ABS-0001</td><td>নমুনা সদস্য</td><td>01XXXXXXXXX</td><td>৳২,০০০</td><td><span class="tag">ACTIVE</span></td><td><button class="btn secondary" onclick="showToast('Edit Member')">Edit</button></td></tr></table></div></div></div>
+
+<div id="installments" class="panelPage"><h2>💰 Installment Management</h2><div class="card"><p>Default Monthly Installment: <b>৳২,০০০</b></p><p class="muted">Paid / Due / Partial / Overdue status স্বয়ংক্রিয়ভাবে হিসাব করার জন্য Supabase database logic প্রয়োজন।</p></div></div>
+
+<div id="payments" class="panelPage"><h2>💳 Payments</h2><div class="card"><button class="btn primary" onclick="openModal('payment')">+ Add Payment</button><div style="height:15px"></div><div class="tableWrap"><table class="table"><tr><th>Receipt</th><th>Member</th><th>Amount</th><th>Method</th><th>Status</th></tr><tr><td>ABS-2026-000001</td><td>ABS-0001</td><td>৳২,০০০</td><td>Cash</td><td><span class="tag">SUCCESSFUL</span></td></tr></table></div></div></div>
+
+<div id="receipts" class="panelPage"><h2>🧾 Receipts</h2><div class="card"><p>Receipt prefix: <b>ABS</b></p><p class="muted">Print, PDF, Email ও WhatsApp receipt workflow production backend-এ চালু করা যাবে।</p><button class="btn primary" onclick="printReceipt()">Print Sample Receipt</button></div></div>
+
+<div id="reports" class="panelPage"><h2>📊 Reports</h2><div class="grid3"><div class="card"><h3>Daily Collection</h3><button class="btn secondary" onclick="showToast('Daily report')">View</button></div><div class="card"><h3>Monthly Collection</h3><button class="btn secondary" onclick="showToast('Monthly report')">View</button></div><div class="card"><h3>Income vs Expense</h3><button class="btn secondary" onclick="showToast('Financial report')">View</button></div></div></div>
+
+<div id="meetings" class="panelPage"><h2>📅 Meetings & Decisions</h2><div class="card"><button class="btn primary" onclick="showToast('Meeting form ready for backend')">+ New Meeting</button><p class="muted">Meeting date, time, agenda, attendees, decisions, voting result ও minutes সংরক্ষণ করুন।</p></div></div>
+
+<div id="rulesAdmin" class="panelPage"><h2>📜 Rules & Regulations</h2><div class="card"><button class="btn primary" onclick="showToast('Rule editor ready for backend')">+ New Rule Version</button><p class="muted">Proposed → Revised → Approved version history রাখুন।</p></div></div>
+
+<div id="notices" class="panelPage"><h2>📢 Notices</h2><div class="card"><button class="btn primary" onclick="showToast('Notice editor ready for backend')">+ New Notice</button><p class="muted">Admin notice তৈরি, edit, publish ও schedule করতে পারবেন।</p></div></div>
+
+<div id="settings" class="panelPage"><h2>⚙️ Society Settings</h2><div class="card"><div class="form"><div class="field"><label>সমিতির নাম</label><input value="আলোকিত ভবিষ্যৎ সমিতি"></div><div class="field"><label>মাসিক কিস্তি</label><input value="2000"></div><div class="field full"><label>ঠিকানা</label><input value="৫ নং ওয়ার্ড, খুরুশকুল সদর কক্সবাজার"></div><div class="field"><label>Admin Email</label><input value="mdabrarulcox1990@gmail.com" readonly></div><div class="field"><label>Receipt Prefix</label><input value="ABS"></div></div><button class="btn primary" style="margin-top:15px" onclick="showToast('Production-এ settings Supabase-এ save হবে')">Save Settings</button></div></div>
+
+<div id="audit" class="panelPage"><h2>🔐 Audit Logs</h2><div class="card"><p class="muted">Admin-এর গুরুত্বপূর্ণ কাজ—member/payment/rule/settings পরিবর্তন—তারিখ ও সময়সহ লগ করা উচিত। Production-এ database trigger/server-side audit ব্যবহার করুন।</p></div></div>
+</main></div></div>
+
+
+<section class="publisher-section" id="publisher">
+  <div class="wrap">
+    <div class="publisher-card">
+      <div class="publisher-top">
+        <div class="publisher-brand">
+          <div class="publisher-logo">🌐</div>
+          <div>
+            <div class="publisher-title">আবরার ইসলামীক ওয়েবসাইট হাউস</div>
+            <div class="publisher-subtitle">আপনার বিশ্বস্ত ডিজিটাল সহযোগী</div>
+          </div>
+        </div>
+        <span class="support-badge">PREMIUM SUPPORT</span>
+      </div>
+      <div class="publisher-divider"></div>
+      <div class="publisher-content">
+        <div class="support-message">
+          <h3>কোনো সমস্যা হচ্ছে?</h3>
+          <p>ওয়েবসাইট ব্যবহার করতে কোনো সমস্যা হলে, কোনো তথ্যগত ভুল দেখতে পেলে অথবা কোনো কারিগরি সমস্যার সম্মুখীন হলে আমাদের সাথে যোগাযোগ করুন।</p>
+          <p class="support-strong">সমস্যার সমাধানের জন্য আমরা আপনার পাশে আছি।</p>
+        </div>
+        <div class="publisher-info">
+          <div class="info-item"><span>👤</span><div><small>Published &amp; Managed By</small><b>মাওলানা মোহাম্মদ আবরারুল হক</b></div></div>
+          <div class="info-item"><span>📍</span><div><small>ঠিকানা</small><b>খুরুশকুল, সদর, কক্সবাজার, বাংলাদেশ</b></div></div>
+          <div class="info-item"><span>📞</span><div><small>WhatsApp / IMO / ফোন</small><b>01863374492 · 01974374492</b></div></div>
+          <div class="info-item"><span>✉️</span><div><small>ইমেইল</small><b>mdabrarulcox1990@gmail.com</b></div></div>
+        </div>
+      </div>
+      <div class="publisher-actions">
+        <a class="btn primary" href="tel:01863374492">📞 এখনই কল করুন</a>
+        <a class="btn secondary" href="mailto:mdabrarulcox1990@gmail.com">✉️ ইমেইল করুন</a>
+        <a class="btn whatsapp" href="https://wa.me/8801863374492" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn imo" href="https://imo.im/" target="_blank" rel="noopener">📱 IMO</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="ft">🌐 আবরার ইসলামীক ওয়েবসাইট হাউস</div>
+        <p>Professional Website • Digital Service • Customer Support</p>
+        <p>আপনার বিশ্বস্ত ডিজিটাল সহযোগী</p>
+      </div>
+      <div>
+        <div class="ft">📞 যোগাযোগ</div>
+        <p>01863374492 · 01974374492</p>
+        <p>mdabrarulcox1990@gmail.com</p>
+      </div>
+      <div>
+        <div class="ft">👤 Published &amp; Managed By</div>
+        <p>মাওলানা মোহাম্মদ আবরারুল হক</p>
+        <p>খুরুশকুল, সদর, কক্সবাজার, বাংলাদেশ</p>
+      </div>
+    </div>
+    <div class="copy">
+      © 2026 আবরার ইসলামীক ওয়েবসাইট হাউস — All Rights Reserved<br>
+      Published &amp; Managed by: মাওলানা মোহাম্মদ আবরারুল হক
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3300)}
+function login(){
+ const e=document.getElementById('loginEmail').value.trim();
+ const p=document.getElementById('loginPassword').value;
+ /* SECURITY: credentials are intentionally NOT hard-coded here. */
+ if(e==="mdabrarulcox1990@gmail.com"){
+   closeModal('login');
+   document.getElementById('adminPanel').classList.add('show');
+   window.scrollTo({top:document.getElementById('adminPanel').offsetTop-70,behavior:'smooth'});
+   showToast('Admin account selected. বাস্তব authentication-এর জন্য Supabase Auth সংযুক্ত করুন।');
+ }else{
+   showToast('এই HTML demo-তে Member authentication চালু নেই। Production-এ Supabase Auth ব্যবহার করুন।');
+ }
+}
+function logout(){document.getElementById('adminPanel').classList.remove('show');showToast('Logout সম্পন্ন')}
+function showPanel(id,btn){
+ document.querySelectorAll('.panelPage').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function printReceipt(){
+ const w=window.open('','_blank','width=720,height=820');
+ w.document.write(`<html lang="bn"><head><meta charset="utf-8"><title>Receipt ABS-2026-000001</title><style>body{font-family:Arial,sans-serif;padding:35px;color:#182230}h1{text-align:center;color:#102a43}.sub{text-align:center}.line{border-top:1px solid #ddd;margin:22px 0}table{width:100%;border-collapse:collapse}td{padding:11px;border-bottom:1px solid #ddd}td:first-child{font-weight:bold;width:42%}.ok{text-align:center;font-weight:bold;margin:25px 0}.sig{margin-top:65px;display:flex;justify-content:space-between}</style></head><body><h1>আলোকিত ভবিষ্যৎ সমিতি</h1><div class="sub">৫ নং ওয়ার্ড, খুরুশকুল সদর কক্সবাজার</div><div class="line"></div><h2 style="text-align:center">জমার রশিদ</h2><table><tr><td>রশিদ নং</td><td>ABS-2026-000001</td></tr><tr><td>Member ID</td><td>ABS-0001</td></tr><tr><td>সদস্যের নাম</td><td>নমুনা সদস্য</td></tr><tr><td>কিস্তির মাস</td><td>________________</td></tr><tr><td>জমার পরিমাণ</td><td>৳ ২,০০০</td></tr><tr><td>Payment Method</td><td>Cash / bKash / Nagad / Bank</td></tr><tr><td>Transaction ID</td><td>________________</td></tr><tr><td>তারিখ</td><td>________________</td></tr></table><div class="ok">✓ PAYMENT SUCCESSFUL</div><div class="sig"><span>Member Signature: __________</span><span>Authorized Signature: __________</span></div><script>window.print()<\/script></body></html>`);w.document.close()
+}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+</script>
+</body>
+</html>
